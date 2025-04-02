@@ -30,7 +30,7 @@ For genome assembly, the sample consists of gametophytes of *Niphotrichum japoni
 
 The diagram below shows the main steps of the project, organized into genome assembly (green), transcriptome and expression analysis (blue), and extra analyses (red).
 
-![Workflow of the project](/docs/images/workflow.jpeg)
+![Workflow of the project](https://github.com/andrescollazos/GenomeAnalysis/blob/main/docs/images/workflow.jpeg)
 
 The steps below are listed in the order they will be carried out during the project.
 
@@ -96,7 +96,7 @@ The table below shows the steps, tools, and estimated runtimes for each analysis
 ## Data Management
 The project is organized into separate folders for data, analyses, code, and documentation. Raw data is stored in the `data/` folder using symbolic links, each analysis step has its own subfolder in `analyses/`, and scripts are stored in `code/`.
 
-![repository structure](/docs/images/folder_structure.png)
+![repository structure](https://github.com/andrescollazos/GenomeAnalysis/blob/main/docs/images/folder_structure.png)
 
 ## References
 - Zhou, X., Peng, T., Zeng, Y., Cai, Y., Zuo, Q., Zhang, L., Dong, S., & Liu, Y. 2023. Chromosome-level genome assembly of *Niphotrichum japonicum* provides new insights into heat stress responses in mosses. *Frontiers in Plant Science* 14: 1271357; [https://doi.org/10.3389/fpls.2023.1271357](https://doi.org/10.3389/fpls.2023.1271357)
