@@ -4,7 +4,7 @@ The table below shows the steps, tools, and estimated runtimes for each analysis
 |--------|-------|-----------------------------|------------------|------------------------------------|------------|
 | 03/04  | 2     | Project Planning            | —                | 2h                                 | :white_check_mark:         |
 | 07/04  | 2     | [Quality Control](Analyses-and-Software#1-quality-control-and-trimming)             | FastQC           | DNA: 15 min         |            |
-| 08/04  | 2     | [Short Reads preprocessing](Analyses-and-Software#1-quality-control-and-trimming)    | Trimmomatic      | DNA: 5 min/sample/ (2 cores) |            |
+| 08/04  | 2     | [Short Reads preprocessing](Analyses-and-Software#1-quality-control-and-trimming)    | Trimmomatic      | DNA: 5 min/sample (2 cores) |            |
 | 09/04  | 2     | [Quality Control on Trimmed](Analyses-and-Software#1-quality-control-and-trimming)   | FastQC           | DNA: 15 min       |            |
 | 10/04  | 4     | [Genome Assembly](#2-genome-assembly)             | Flye             | 5h (16 cores)                      |            |
 | 22/04  | 4     | [Assembly polishing](#3-assembly-polishing)          | Pilon            | 12 h                               |            |
