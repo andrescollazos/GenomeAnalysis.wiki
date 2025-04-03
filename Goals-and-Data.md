@@ -1,3 +1,5 @@
+## Goals
+
 - Assemble one chromosome of the *Niphotrichum japonicum* genome using Nanopore long reads and Illumina short reads.  
 - Functionally annotate the assembled chromosome.  
 - Identify differentially expressed genes (DEGs) under heat stress.  
