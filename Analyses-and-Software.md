@@ -5,7 +5,7 @@ The diagram below shows the main steps of the project, organized into genome ass
 The steps below are listed in the order they will be carried out during the project.
 
 ### 1. Quality control and trimming
-Illumina DNA reads will be checked for quality with FastQC before and after trimming. Trimmomatic will be used to remove adapters and low-quality bases.
+Illumina DNA reads will be checked for quality with FastQC before and after trimming. Trimmomatic will be used to remove adapters and low-quality bases. [Click to see the results](Quality-control-and-trimming)
 
 ### 2. Genome assembly
 Nanopore long reads will be assembled into contigs using Flye.
