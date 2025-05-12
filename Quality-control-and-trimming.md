@@ -1,5 +1,8 @@
 Illumina DNA reads were checked for quality with FastQC before and after trimming. Trimmomatic was used to remove adapters and low-quality bases.
 
+* [Before trimming](#before-trimmng)
+* [Before trimming](#before-trimmng)
+
 
 ## Before trimming
 
@@ -126,6 +129,7 @@ After trimming, in R2, FastQC detected a single overrepresented k-mer (CAAAAAT) 
 
 <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/01_preprocessing/02_after_trimming/k-mers_r2.png?raw=true" width="45%"/>
 </p>
+
 Figure 10. K-mer content in R2
 
 
