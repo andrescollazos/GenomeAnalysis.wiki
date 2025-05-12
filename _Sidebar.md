@@ -26,5 +26,6 @@
 Results
 * [Quality control and trimming](Quality-control-and-trimming)
 * [Raw genome assembly](Raw-genome-assembly)
+* [Assembly polishing](Assembly-polishing)
 
 [References](References)
