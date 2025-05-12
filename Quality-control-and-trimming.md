@@ -1,8 +1,8 @@
 Illumina DNA reads were checked for quality with FastQC before and after trimming. Trimmomatic was used to remove adapters and low-quality bases.
 
-* [Before trimming](#before-trimmng)
-* [Trimming](#trimmng)
-* [After trimming](#after-trimmng)
+* [Before trimming](#before-trimming)
+* [Trimming](#trimming)
+* [After trimming](#after-trimming)
 
 
 ## Before trimming
