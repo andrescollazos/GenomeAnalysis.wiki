@@ -1,5 +1,4 @@
-The assembly of chromosome 3 was done using Flye v2.9.5 with Nanopore reads.[Click here to see the script]
-(https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/02_genome_assembly/02_genome_assembly_flye.sh)
+The assembly of chromosome 3 was done using Flye v2.9.5 with Nanopore reads. [Click here to see the script](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/02_genome_assembly/02_genome_assembly_flye.sh)
 
 * [Statistics from Flye](#assembly-statistics-from-flye)
 * [QUAST evaluation](#quast)
@@ -31,7 +30,7 @@ This variation may reflect differences in copy number, repetitive regions, or po
 
 Figure 1. Graph view of contig_10 showing the path used by Flye to construct the contig from the assembly graph.
 
-## QUAST
+## QUAST evaluation
 
 QUAST was used on the raw unpolished assembly to evaluate its structural quality before polishing. This allowed a baseline assessment of contiguity, length, and potential misassemblies to be obtained.
 
