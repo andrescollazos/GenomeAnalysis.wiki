@@ -58,7 +58,7 @@ QUAST was used on the raw unpolished assembly to evaluate its structural quality
     <tr>
       <td>Total length</td>
       <td>16,944,787 bp</td>
-      <td>Combined size of all contigs.</td>
+      <td>Combined size of all contigs (≥500 bp).</td>
     </tr>
     <tr>
       <td>N50</td>
