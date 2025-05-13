@@ -28,5 +28,6 @@ Results
 * [Raw genome assembly](Raw-genome-assembly)
 * [Assembly polishing](Assembly-polishing)
 * [Assembly masking](Assembly-masking)
+* [Structural annotation](Structural-Annotation)
 
 [References](References)
