@@ -29,5 +29,6 @@ Results
 * [Assembly polishing](Assembly-polishing)
 * [Assembly masking](Assembly-masking)
 * [Structural annotation](Structural-Annotation)
+* [Functional annotation](Functional-Annotation)
 
 [References](References)
