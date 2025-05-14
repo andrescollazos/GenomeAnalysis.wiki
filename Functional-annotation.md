@@ -60,3 +60,11 @@ Most proteins assigned to a COG category were classified as function unknown (S,
 </p>
 
 **Figure 1.** COG Functional classification distribution
+
+Gene Ontology (GO) terms were grouped into the three main ontologies: Biological Process, Cellular Component, and Molecular Function. Biological Process was the most represented, followed by Cellular Component and Molecular Function. A small number of terms remained unclassified.
+
+<p align="center">
+  <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/08_functional_annotation/go_levels_dist.png?raw=true" />
+</p>
+
+**Figure 2.** GO Level 1 Term Distribution.
