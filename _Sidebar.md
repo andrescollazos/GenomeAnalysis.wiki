@@ -30,5 +30,6 @@ Results
 * [Assembly masking](Assembly-masking)
 * [Structural annotation](Structural-Annotation)
 * [Functional annotation](Functional-Annotation)
+* [Differential expression analysis](Differential-expression-analysis)
 
 [References](References)
