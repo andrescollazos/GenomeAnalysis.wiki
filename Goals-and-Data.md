@@ -12,7 +12,7 @@ For genome assembly, the sample consists of gametophytes of *Niphotrichum japoni
 
 ## Type of data
 
-- Nanopore long reads for assembly of chromosome 3
-- Illumina short reads for polishing the assembled sequence
-- Illumina RNA-seq reads for transcriptome analysis under heat stress and - control conditions
-- (Extra) Illumina Hi-C reads for scaffolding
+- 1 Nanopore long read for assembly of chromosome 3.
+- 2 Illumina short reads (forward and reverse) for polishing the assembled sequence.
+- 2 Illumina RNA-seq reads (forward and reverse) for transcriptome analysis under heat stress and control conditions. 3 replicates per condition, 12 samples in total.
+- (Extra) 2 Illumina Hi-C reads (forward and reverse) for scaffolding.
