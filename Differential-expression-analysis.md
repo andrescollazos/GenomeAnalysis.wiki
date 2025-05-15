@@ -85,3 +85,16 @@ The tables below summarize the top 10 upregulated and downregulated genes based 
 </table>
 
 **Table 2.** Top 10 downregulated genes under heat stress
+
+The heatmap shown below displays the normalized and scaled expression profiles of the top 10 upregulated and top 10 downregulated genes (see Table 1 and Table 2). Each row represents a gene, and each column corresponds to one of the six RNA-seq samples. Expression values have been z-score normalized across samples to emphasize expression patterns.
+
+<p align="center">
+  <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/10_diff_expression/heatmap.png?raw=true" />
+</p>
+
+**Figure 4**. Heatmap of the top differentially expressed genes under heat stress
+
+The clustering of samples shows a clear separation between control and heat-treated conditions, indicating a strong and consistent transcriptional response to heat stress. Genes upregulated under heat stress (e.g., heat shock protein 70, cell division cycle protein 48) show higher expression in treatment samples (red), while downregulated genes (e.g., WRKY transcription factor, nucleobase-ascorbate transporter) show lower expression (blue). This pattern reflects elevated expression of stress-related proteins and reduced expression of regulatory genes in response to heat.
+
+
+
