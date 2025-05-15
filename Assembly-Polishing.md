@@ -65,7 +65,8 @@ Illumina DNA reads were mapped to the raw assembly and then used with Pilon to p
     </tr>
   </tbody>
 </table>
-<p><strong>Table 1.</strong> QUAST results for the polished assembly.</p>
+
+**Table 1.** QUAST results for the polished assembly.
 
 Polishing improved a few assembly metrics. The total length (contigs ≥500 bp) increased from 16,944,787 bp to 16,976,245 bp, and the longest contig increased from 4,646,290 bp to 4,655,349 bp. The N50 also rose slightly, from 2,059,766 bp to 2,063,735 bp, and the GC content shifted from 42.1% to 41.93%. The number of contigs ≥1000 bp and the L50/L75 values remained unchanged. No gaps (N’s) were introduced during polishing.
 
