@@ -43,16 +43,16 @@ The tables below summarize the top 10 upregulated and downregulated genes based 
     </tr>
   </thead>
   <tbody>
-    <tr><td>NJAPG00000000695</td><td>NA</td><td>287.51</td><td>4.93</td><td>5.99e-19</td><td>cell division cycle protein 48</td><td>O</td></tr>
-    <tr><td>NJAPG00000000701</td><td>NA</td><td>104.08</td><td>5.76</td><td>2.91e-16</td><td>Cell division cycle protein 48 homolog</td><td>O</td></tr>
-    <tr><td>NJAPG00000002127</td><td>NA</td><td>351.11</td><td>4.97</td><td>3.91e-16</td><td>NA</td><td>NA</td></tr>
-    <tr><td>NJAPG00000003810</td><td>NA</td><td>72.78</td><td>5.52</td><td>1.36e-14</td><td>Lipase class 3 family protein</td><td>IOT</td></tr>
-    <tr><td>NJAPG00000004022</td><td>NA</td><td>138.58</td><td>4.34</td><td>1.63e-16</td><td>NA</td><td>NA</td></tr>
-    <tr><td>NJAPG00000004753</td><td>NA</td><td>324.18</td><td>3.56</td><td>3.07e-18</td><td></td><td></td></tr>
-    <tr><td>NJAPG00000024362</td><td>NA</td><td>258.90</td><td>4.68</td><td>9.52e-19</td><td>NA</td><td>NA</td></tr>
-    <tr><td>NJAPG00000034114</td><td>NA</td><td>1005.97</td><td>3.39</td><td>1.88e-15</td><td>YGGT family</td><td>S</td></tr>
-    <tr><td>NJAPG00000034132</td><td>NA</td><td>496.34</td><td>3.89</td><td>4.27e-18</td><td>YGGT family</td><td>S</td></tr>
-    <tr><td>NJAPG00000044107</td><td>NA</td><td>21640.68</td><td>4.27</td><td>5.04e-14</td><td>Belongs to the heat shock protein 70 family</td><td>O</td></tr>
+    <tr><td>NJAPG00000000695</td><td>-</td><td>287.51</td><td>4.93</td><td>5.99e-19</td><td>cell division cycle protein 48</td><td>O</td></tr>
+    <tr><td>NJAPG00000000701</td><td>-</td><td>104.08</td><td>5.76</td><td>2.91e-16</td><td>Cell division cycle protein 48 homolog</td><td>O</td></tr>
+    <tr><td>NJAPG00000002127</td><td>-</td><td>351.11</td><td>4.97</td><td>3.91e-16</td><td>-</td><td>-</td></tr>
+    <tr><td>NJAPG00000003810</td><td>-</td><td>72.78</td><td>5.52</td><td>1.36e-14</td><td>Lipase class 3 family protein</td><td>IOT</td></tr>
+    <tr><td>NJAPG00000004022</td><td>-</td><td>138.58</td><td>4.34</td><td>1.63e-16</td><td>-</td><td>-</td></tr>
+    <tr><td>NJAPG00000004753</td><td>-</td><td>324.18</td><td>3.56</td><td>3.07e-18</td><td></td><td></td></tr>
+    <tr><td>NJAPG00000024362</td><td>-</td><td>258.90</td><td>4.68</td><td>9.52e-19</td><td>-</td><td>-</td></tr>
+    <tr><td>NJAPG00000034114</td><td>-</td><td>1005.97</td><td>3.39</td><td>1.88e-15</td><td>YGGT family</td><td>S</td></tr>
+    <tr><td>NJAPG00000034132</td><td>-</td><td>496.34</td><td>3.89</td><td>4.27e-18</td><td>YGGT family</td><td>S</td></tr>
+    <tr><td>NJAPG00000044107</td><td>-</td><td>21640.68</td><td>4.27</td><td>5.04e-14</td><td>Belongs to the heat shock protein 70 family</td><td>O</td></tr>
   </tbody>
 </table>
 
@@ -71,16 +71,16 @@ The tables below summarize the top 10 upregulated and downregulated genes based 
     </tr>
   </thead>
   <tbody>
-    <tr><td>NJAPG00000001990</td><td>NA</td><td>283.62</td><td>-2.61</td><td>9.81e-12</td><td>NA</td><td>NA</td></tr>
-    <tr><td>NJAPG00000016690</td><td>NA</td><td>181.56</td><td>-6.33</td><td>2.93e-11</td><td>WRKY Transcription Factor</td><td>K</td></tr>
-    <tr><td>NJAPG00000017525</td><td>NA</td><td>136.80</td><td>-4.06</td><td>4.20e-11</td><td>Remorin-like</td><td>S</td></tr>
-    <tr><td>NJAPG00000018123</td><td>NA</td><td>503.66</td><td>-3.67</td><td>3.35e-18</td><td>nucleobase-ascorbate transporter</td><td>F</td></tr>
-    <tr><td>NJAPG00000026491</td><td>NA</td><td>169.01</td><td>-4.05</td><td>2.37e-12</td><td>NA</td><td>NA</td></tr>
+    <tr><td>NJAPG00000001990</td><td>-</td><td>283.62</td><td>-2.61</td><td>9.81e-12</td><td>-</td><td>-</td></tr>
+    <tr><td>NJAPG00000016690</td><td>-</td><td>181.56</td><td>-6.33</td><td>2.93e-11</td><td>WRKY Transcription Factor</td><td>K</td></tr>
+    <tr><td>NJAPG00000017525</td><td>-</td><td>136.80</td><td>-4.06</td><td>4.20e-11</td><td>Remorin-like</td><td>S</td></tr>
+    <tr><td>NJAPG00000018123</td><td>-</td><td>503.66</td><td>-3.67</td><td>3.35e-18</td><td>nucleobase-ascorbate transporter</td><td>F</td></tr>
+    <tr><td>NJAPG00000026491</td><td>-</td><td>169.01</td><td>-4.05</td><td>2.37e-12</td><td>-</td><td>-</td></tr>
     <tr><td>NJAPG00000026511</td><td>CUC1</td><td>1228.31</td><td>-2.73</td><td>6.54e-13</td><td>Protein CUP-SHAPED COTYLEDON</td><td>K</td></tr>
-    <tr><td>NJAPG00000028692</td><td>NA</td><td>248.19</td><td>-5.96</td><td>1.77e-19</td><td>Belongs to the peptidase A1 family</td><td>O</td></tr>
+    <tr><td>NJAPG00000028692</td><td>-</td><td>248.19</td><td>-5.96</td><td>1.77e-19</td><td>Belongs to the peptidase A1 family</td><td>O</td></tr>
     <tr><td>NJAPG00000031274</td><td>PDR8</td><td>319.38</td><td>-2.94</td><td>1.32e-11</td><td>Belongs to the ABC transporter superfamily. ABCG family. PDR (TC 3.A.1.205) subfamily</td><td>Q</td></tr>
-    <tr><td>NJAPG00000050892</td><td>NA</td><td>285.00</td><td>-5.62</td><td>9.81e-12</td><td>ABC transporter A family member</td><td>I</td></tr>
-    <tr><td>NJAPG00000059133</td><td>NA</td><td>907.90</td><td>-3.39</td><td>4.05e-11</td><td>deSI-like protein At4g17486</td><td>S</td></tr>
+    <tr><td>NJAPG00000050892</td><td>-</td><td>285.00</td><td>-5.62</td><td>9.81e-12</td><td>ABC transporter A family member</td><td>I</td></tr>
+    <tr><td>NJAPG00000059133</td><td>-</td><td>907.90</td><td>-3.39</td><td>4.05e-11</td><td>deSI-like protein At4g17486</td><td>S</td></tr>
   </tbody>
 </table>
 
