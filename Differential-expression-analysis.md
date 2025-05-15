@@ -15,7 +15,7 @@ Principal component analysis (PCA) of the expression data showed clear separatio
 The MA plot shown below depicts the relationship between average gene expression and shrunken log2 fold change across all samples. The log2 fold change reflects the magnitude and direction of gene regulation in response to heat stress. A total of 820 genes were significantly differentially expressed (FDR < 0.1), with 287 genes upregulated (log2FC > 1), including 115 that were highly upregulated (log2FC > 2). Similarly, 335 genes were downregulated (log2FC < –1), with 107 highly downregulated (log2FC < –2). An additional 198 genes showed small but significant changes (–1 < log2FC < 1). The remaining 1383 genes were not significantly affected by the treatment (Figure 2).
 
 <p align="center">
-  <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/10_diff_expression/pca.png?raw=true" />
+  <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/10_diff_expression/ma.png?raw=true" />
 </p>
 
 **Figure 2.** MA plot of gene expression changes under heat stress
