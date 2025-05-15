@@ -24,6 +24,11 @@ Illumina DNA reads were mapped to the raw assembly and then used with Pilon to p
       <td>QUAST reports only contigs ≥500 bp by default.</td>
     </tr>
     <tr>
+      <td>Total length (≥0 bp)</td>
+      <td>16,982,810 bp</td>
+      <td>Combined size of all contigs.</td>
+    </tr>
+    <tr>
       <td>Total length</td>
       <td>16,976,245 bp</td>
       <td>Combined size of all contigs (≥500 bp).</td>
