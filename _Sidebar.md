@@ -11,7 +11,7 @@
 
 [Data Management](Data-Management)
 
-[Results](Results)
+[Results and discussion](Results-and-discussion)
 * [Quality control and trimming](Quality-control-and-trimming)
 * [Raw genome assembly](Raw-genome-assembly)
 * [Assembly polishing](Assembly-polishing)
