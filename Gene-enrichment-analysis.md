@@ -28,7 +28,7 @@ The treemap shown below displays the 24 enriched GO terms grouped by semantic si
 </p>
 
 
-**Figure 3.**Treemap of enriched GO terms grouped by functional similarity under heat stress
+**Figure 3.** Treemap of enriched GO terms grouped by functional similarity under heat stress
 
 
 
