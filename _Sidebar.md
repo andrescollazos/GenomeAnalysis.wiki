@@ -22,4 +22,6 @@
 * [Differential expression analysis](Differential-expression-analysis)
 * [(Extra) Gene enrichment analysis](Gene-enrichment-analysis)
 
+[Question for higher grades](Questions-for-higher-grades)
+
 [References](References)
