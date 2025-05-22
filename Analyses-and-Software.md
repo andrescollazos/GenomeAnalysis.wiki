@@ -1,6 +1,6 @@
 The diagram below shows the main steps of the project, organized into genome assembly (green), transcriptome and expression analysis (blue), and extra analyses (red).
 
-![Workflow of the project](https://github.com/andrescollazos/GenomeAnalysis/blob/main/docs/images/workflow.jpeg)
+![Workflow of the project](https://github.com/andrescollazos/GenomeAnalysis/blob/main/docs/images/workflow.png)
 
 The steps below are listed in the order they will be carried out during the project.
 
