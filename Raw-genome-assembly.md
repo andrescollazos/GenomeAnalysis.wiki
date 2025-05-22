@@ -9,30 +9,24 @@ The assembly of chromosome 3 was done using Flye v2.9.5 with Nanopore reads. [Cl
 ### Total contigs: 48
 This is the number of separate DNA sequences in the assembly. In this case, the assembly resulted in 48 contigs, meaning chromosome 3 was split into 48 continuous parts.
 ### Total length: 16,950,341 bp
-This the combined size of all contigs in the assembly. Here, the total length is 16,950,341 base pairs, which reflects the assembled portion of chromosome 3.
+This the combined size of all contigs in the assembly. Here, the total length is 16,950,341 base pairs.
+
 ### N50: 2,059,766 bp
 At least half of the assembly is made up of contigs that are 2 Mb or longer. This suggests the assembly has good continuity, with several long contigs covering large parts of chromosome 3.
 ### Longest contig: 4,646,290 bp
 Longest contig shows that one contig spans over 4.6 Mb, which is a strong indicator that large regions of chromosome 3 were assembled without breaks.
 ### Mean coverage: 577×
-Each base in the assembly was supported, on average, by 577 reads, meaning the depth was very high. This reduces the chance of errors, improves consensus accuracy, and increases confidence in the assembled sequence.
+Each base in the assembly was supported, on average, by 577 reads, meaning the depth was very high.
+
 ### Circular contigs: 1 identified
-Circular contigs are sequences where the assembler detected a loop. In this assembly, only one contig was marked as circular, which may indicate a circular element like a plasmid or organellar DNA, or an assembly artifact.
+Circular contigs are sequences where the assembler detected a loop. In this assembly, only one contig was marked as circular, which may indicate the presence of a plasmid or organellar DNA, or an assembly artifact.
+
 ### Coverage range: from 114× to 894×
-This variation may reflect differences in copy number, repetitive regions, or potential contamination.
-
-### AGB graph of the largest contig
-
-<p align="center">
-  <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/02_assembly/contig_10.png?raw=true" />
-</p>
-
-
-Figure 1. Graph view of contig_10 showing the path used by Flye to construct the contig from the assembly graph.
+This means that some parts of the assembly were covered by 114 reads, and others by up to 894 reads.
 
 ## QUAST evaluation
 
-QUAST was used on the raw unpolished assembly to evaluate its structural quality before polishing. This allowed a baseline assessment of contiguity, length, and potential misassemblies to be obtained.
+QUAST was used on the raw unpolished assembly to evaluate its structural quality before polishing. This provided a baseline to assess contiguity, length, and possible misassemblies.
 
 [Click here to see the script](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/04_evaluation/01_QUAST_unpolished_assembly.sh)
 
@@ -97,7 +91,7 @@ QUAST was used on the raw unpolished assembly to evaluate its structural quality
 
 ### The cumulative length plot
 
-The cumulative length plot shown below visually confirms the trends reported in the summary table. A steep initial rise indicates that the largest contigs account for most of the genome, with the curve flattening around contig 5 and leveling off just below 17 Mbp. The contig size at 50% genome coverage is around 2 Mb, matching the reported N50. Toward the right, the curve flattens gradually, showing that smaller contigs contribute little, which is consistent with high contiguity and low fragmentation.
+The cumulative length plot shows how the total assembly size increases with each contig. The curve rises steeply at first, then starts flattening gradually after about contig 10, as smaller contigs add less to the total length.
 
 <p align="center">
   <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/02_assembly/cumulative_length.png?raw=true" />
