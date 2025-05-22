@@ -26,7 +26,7 @@ In total, the custom library detected 1311 repeat families, and the Bryophyta li
 
 The custom library produced entries such as rnd-1_family-* and ltr-1_family-*, which are de novo predictions not present in public repeat databases. In contrast, the Bryophyta library detected several known plant repeat families and simple repeat motifs.
 
-The custom library not only allowed the detection of more families in categories like Retroelements (9.07%), DNA transposons (2.19%), and unclassified sequences (9.99%), but also masked a much larger portion of the genome (22.14% vs 3.14%). Considering its broader coverage and inclusion of repeat families specific to the assembly, the repeat masking produced with the custom library will be used for all downstream analyses.
+The custom library approach not only allowed the detection of more families in categories like Retroelements (9.07%), DNA transposons (2.19%), and unclassified sequences (9.99%), but also masked a much larger portion of the genome (22.14% vs 3.14%). Considering its broader coverage and inclusion of repeat families specific to the assembly, the repeat masking produced with the custom library will be used for all downstream analyses.
 
 
 <table>
