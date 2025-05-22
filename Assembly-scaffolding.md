@@ -2,8 +2,7 @@ To improve the contiguity of the polished assembly, Hi-C clean reads were mapped
 
 [HiC mapping script](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/11_hic_scaffolding/01_hic_mapping.sh) | [Scaffolding script](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/11_hic_scaffolding/02_scaffolding.sh) | [Juicer script](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/11_hic_scaffolding/03_juicer.sh) | [QUAST script](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/11_hic_scaffolding/04_evaluation.sh)
 
-Scaffolding with Yahs significantly improved the assembly contiguity. The number of contigs decreased from 45 (≥500 bp) in the polished assembly to 38, and the N50 increased from ~2.06 Mb to ~11.04 Mb, with the largest scaffold reaching 11,037,368 bp. The L50 also improved to 1, meaning that the largest scaffold alone now makes up at least half of the assembly length. Total length increased slightly from 16,976,245 bp to 16,977,245 bp, and GC content remained stable at 41.93%. A low number of gaps were introduced during scaffolding, with 5.89 Ns per 100 kbp. (Table 1)
-
+Scaffolding with Yahs significantly improved the assembly contiguity. The number of contigs decreased from 45 (≥500 bp) in the polished assembly to 38, and the N50 increased from ~2.06 Mb to ~11.04 Mb, which is the size of the largest scaffold. The L50 also improved from 3 to 1, meaning that only one scaffold makes up half of the assembly length. The total length increased slightly from 16,976,245 bp to 16,977,245 bp, and the GC content remained the same. Finally, scaffolding introduced 5.89 gaps per 100 kbp. (Table 1)
 
 <table>
   <thead>
@@ -58,7 +57,7 @@ Scaffolding with Yahs significantly improved the assembly contiguity. The number
 
 **Table 1.** QUAST results for the polished assembly.
 
-The Hi-C contact map shown below displays two large scaffolds, Scaffold_1 and Scaffold_2, both with strong interaction signals along their diagonals. This suggests that the sequences within each scaffold are well-ordered. **However, the presence of two large scaffolds and several smaller ones, instead of a single continuous scaffold, indicates that chromosome 3 was not fully assembled into one unit**. This likely reflects a breakpoint in the Hi-C contact data, possibly due to low interaction frequency or ambiguous alignment in that region.
+The Hi-C contact map below shows two large scaffolds, Scaffold 1 and Scaffold 2, with high color intensity along their diagonals. This suggests that the sequences of each scaffold are likely well ordered. However, the fact that the chromosome is splited across two main scaffolds, along with several smaller ones, clearly indicates that the assembly was not completely joined together as expected. This may be due to a low interaction frequency or uncertainty in the alignment.
 
 <p align="center">
   <img src="https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/11_scaffolding/hic_map.png?raw=true" />
@@ -66,7 +65,4 @@ The Hi-C contact map shown below displays two large scaffolds, Scaffold_1 and Sc
 
 **Figure 1.** Hi-C contact map for the scaffolded assembly.
 
-While Scaffold_1 likely represents the majority of chromosome 3 (~65%), given its high continuity and strong interaction signal, Scaffold_2 could not be connected to it during scaffolding and remains as a separate unit. Despite this, the assembly shows marked structural improvement, and further manual curation could help resolve the fragmentation.
-
-
-
+While the first scaffold covers about 65% of the length of chromosome 3 with a strong interaction signal (high color intensity), the second scaffold could not be connected to it and remains as a separate unit. Despite this, the scaffolded assembly shows structural improvements, and further manual curation could help resolve the fragmentation.
