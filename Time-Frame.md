@@ -17,6 +17,6 @@ The table below shows the steps, tools, and estimated runtimes for each analysis
 | 05/05  | 4     | [Read Counting](Analyses-and-Software#9-read-counting)               | featureCounts    | 12 h                               | :white_check_mark: |
 | 07/05  | 6     | [Differential Expression](Analyses-and-Software#10-differential-expression-analysis)     | DESeq2           | 10 min                             | :white_check_mark: |
 | 09/05  | 2     | [(Extra) Assembly scaffolding](Analyses-and-Software#11-assembly-scaffolding-extra)| Yahs             | 1 h                                | :white_check_mark: |
-| 12/05  | 2     | [(Extra) Gene enrichment](Analyses-and-Software#12-gene-enrichment-analysis-extra)     | rrvgo            | 10 min                             |            |
+| 12/05  | 2     | [(Extra) Gene enrichment](Analyses-and-Software#12-gene-enrichment-analysis-extra)     | rrvgo            | 10 min                             | :white_check_mark: |
 | 23/05  | 2     | Submit the Wiki                 | GitHub           | —                                  |            |
 | 28/05  | 4     | Project Presentation        | Google Slides    | 4 h                                |            |
