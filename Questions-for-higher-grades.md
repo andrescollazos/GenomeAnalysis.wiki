@@ -143,25 +143,25 @@ The histogram shows the distribution of total read counts per gene on a log10 sc
 
 ### 31.​If your expression results differ from those in the published article, why could it be?
 
-Compared to the published results by Zhou et al. (2023), this analysis identified fewer differentially expressed genes. A total of 820 genes were significantly regulated (FDR < 0.1), including 287 upregulated and 335 downregulated genes, whereas the original study reported 2,363 DE genes, with over 1,200 upregulated and more than 1,100 downregulated. Still, both analyses highlighted similar gene families, including heat shock proteins, ABC transporters, transcription factors, and other stress-related proteins.
+Compared to the article results (Zhou et al., 2023), my project identified fewer differentially expressed genes. A total of 820 genes were significantly regulated (FDR < 0.1), including 287 upregulated and 335 downregulated genes, while the original study reported 2,363 DE genes, with over 1,200 upregulated and more than 1,100 downregulated. However, both analyses pointed out similar gene families, including heat shock proteins, ABC transporters, transcription factors, and other stress-related proteins.
 
-The lower number of detected genes is mainly explained by project limitations. This analysis used only chromosome 3 as reference, excluding transcripts from other genomic regions. The annotation generated with `eggNOG-mapper` may be less complete than the reference annotation used in the original study. Lower mapping rates and fewer assigned reads also reduced the sensitivity of the differential expression analysis.
+The lower number of detected genes is mainly due to my project limitations. This analysis used only the assembled chromosome 3 as reference, which excludes transcripts from other chromosomes. The functional annotation from `eggNOG-mapper` is consequently less complete than the reference annotation used in the original study. The lower mapping rates and fewer assigned reads also reduced the statistical power of the differential expression analysis.
 
-Despite these limitations, the observed expression pattern agrees with the published results. Stress-related genes show higher expression in heat-treated samples, while regulatory and transporter genes are more expressed in controls. This reflects a real transcriptional response to heat stress, even within the reduced scope of this dataset.
+Despite the limitations of my analysis, the observed expression pattern agrees with the published results. Stress-related genes show higher expression in heat-treated samples, while regulatory and transporter genes are more expressed in controls. This reflects a real coordinated transcriptional response to heat stress.
 
 ### 32.​How do the different samples and replicates cluster together?
 
 ![PCA](https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/10_diff_expression/pca.png)
 
-The principal component analysis (PCA) shows clear clustering by condition. Heat-treated samples group tightly together, indicating a consistent expression profile under heat stress. Control samples are more spread out, showing more variability among replicates. The main separation is along PC1, which explains 69% of the variance and reflects the transcriptional response to heat. PC2 explains 19% of the variance and mostly captures variation within the control group. This clustering pattern suggests a strong and coordinated expression response to the treatment.
+The principal component analysis (PCA) shows clear separation by condition. Heat-treated samples group together, indicating a consistent expression profile under heat stress. Control samples are more spread out, showing more variability among replicates. The main separation is along PC1, which explains 69% of the variance and reflects the transcriptional response to heat. PC2 explains 19% of the variance and mostly captures variation within the control group. This pattern suggests a strong and coordinated expression response to the treatment.
 
 ### 33.​How did you sort your differential expression results? Why?
 
-The differential expression results were sorted based on adjusted p-value to prioritize genes with the strongest statistical support. Genes with an FDR less than 0.1 and an absolute `log2FoldChange` above 1 were considered significantly regulated. From this set, the top 10 up- and downregulated genes were selected by ordering them by adjusted p-value. This sorting ensures that the reported genes are not only differentially regulated but also reliably detected, reducing the chance of false positives. This approach was used consistently for plotting and for generating the result tables.
+I sorted them based on adjusted p-value to prioritize genes with the strongest statistical support. Genes with an FDR less than 0.1 and an absolute `log2FoldChange` above 1 were considered significantly regulated. From this, the top 10 up- and downregulated genes were selected by sorting them by the adjusted p-value (q-value). This aims to reduce the chance of false positives. This approach was used consistently for plotting and for generating the result tables.
 
 ### 34.​Do you need a normalization step? What would you normalize against? Does DESeq do it?
 
-Yes, a normalization step is needed to account for differences in sequencing depth and RNA composition across samples. Without it, differences in read counts could reflect technical variation rather than true biological differences. `DESeq`2 performs this step internally using tthe `estimateSizeFactors` method, which adjusts counts assuming most genes are not differentially expressed. This makes expression values comparable across samples for differential analysis.
+Yes, normalization is needed to account for differences in sequencing depth and RNA composition across samples, considering that the differences in read counts could reflect technical variation rather than biological differences. `DESeq2` performs this step internally using tthe `estimateSizeFactors` method, which adjusts counts assuming most genes are not differentially expressed. This makes expression values comparable across samples for differential analysis.
 
 # To get a 5
 
@@ -169,15 +169,17 @@ Yes, a normalization step is needed to account for differences in sequencing dep
 
 ### 1.​ How is the quality of your data?
 
-The data shows high quality, which was expected considering the reads were already cleaned, with most reads above Q30 and no adapters detected, so trimming focused only on removing low-quality bases. After trimming, the quality remained strong for both read files, with no changes in GC content, duplication, or read length distribution.
+[See results](https://github.com/andrescollazos/GenomeAnalysis/wiki/Quality-control-and-trimming)
+
+The data shows high quality, which was expected considering the reads were already cleaned, with most reads above Q30 and no adapters detected, so trimming focused only on removing low-quality bases. After trimming, the quality remained good for both read files, with no changes in GC content, duplication, or read length distribution.
 
 ### 2.​ How important is read preprocessing for downstream analyses and why?
 
-Read preprocessing is essential because low-quality bases or sequencing artifacts can affect downstream analyses like assembly, alignment, or expression quantification. Cleaning the reads improves accuracy, ensures better mapping, reduces errors and the risk of false results, and makes the overall output more reliable.
+Read preprocessing is important because low-quality bases or sequencing artifacts can affect downstream analyses like assembly, alignment, or expression quantification. Cleaning the reads improves accuracy, ensures better mapping, reduces errors and the risk of false results, and makes the overall output more reliable.
 
 ## 3.​ What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?
 
-The “fail” in R2’s k-mer content is due to the overrepresentation of "CAAAAAT" at position 1, likely caused by the parameter for trimming low-quality bases at the 5′ end (`LEADING:20`). This may have exposed the same sequence across many reads that was not originally visible. While this could introduce slight bias in downstream analysis, the bias at position 1 of R2 only affects one end of paired-end reads and is unlikely to compromise the quality of the polishing step. Nevertheless, since the reads were already cleaned before trimming, I used the original clean reads for polishing.
+The “fail” in R2’s k-mer content is due to the overrepresentation of "CAAAAAT" at position 1, likely caused by the parameter for trimming low-quality bases at the 5′ end (`LEADING:20`). This could have exposed the same sequence across many reads that was not originally visible. While this could introduce slight bias in downstream analysis, this bias only affects one end of paired-end reads and is unlikely to compromise the quality of the polishing step. However, since the reads were already cleaned before trimming, I used the original clean reads for polishing.
 
 ## Reads preprocessing
 
@@ -191,21 +193,21 @@ The small number of discarded reads (0.40%) is unlikely to affect downstream res
 
 ### 6.​ How is the quality of your data after trimming?
 
-After trimming, the data quality remains high. Per base quality improved slightly, especially at the ends, and most positions stayed above Q30. Length distribution, base composition, and duplication levels did not change, which is expected since trimming only removed low-quality bases. The bias in the first 10–12 bases remained, likely from library prep. A single k-mer (CAAAAAT) became overrepresented at position 1 in R2, probably due to the `LEADING:20` setting, but this does not affect overall quality. [Click here to see the full results](https://github.com/andrescollazos/GenomeAnalysis/wiki/Quality-control-and-trimming#after-trimming).
+After trimming, the data quality remains high. Per base quality improved slightly, with most positions staying above Q30. Length distribution, base composition, and duplication levels did not change. The bias in the first 10–12 bases remained. A single k-mer (CAAAAAT) became overrepresented at position 1 in R2, probably due to the `LEADING:20` setting, but this does not affect overall quality. [Click here to see the full results](https://github.com/andrescollazos/GenomeAnalysis/wiki/Quality-control-and-trimming#after-trimming).
 
 ## 7.​ What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?
 
-I used a quality threshold of 20 for `LEADING`, `TRAILING`, and `SLIDINGWINDOW`. This means bases with Phred scores below 20 were trimmed from the ends or when a 4-base window dropped below Q20. A Phred score of 20 corresponds to a 1% error rate. The goal was to remove low-confidence bases while preserving as much of the read as possible. However, `LEADING:20` likely exposed a repeated sequence at the 5′ end in R2, causing the observed k-mer bias.
+I used a quality threshold of 20 for `LEADING`, `TRAILING`, and `SLIDINGWINDOW`. This means bases with Phred scores below 20 were trimmed from the ends or when a 4-base window dropped below Q20. This score corresponds to a 1% error rate. The goal was to remove low-confidence bases while preserving as much of the read as possible. However, `LEADING:20` likely exposed a repeated sequence at the 5′ end in R2, causing the observed k-mer warning.
 
 ## Genome and Metagenome Assembly
 
 ### 8.​ What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?
 
-K-mers are all subsequences of length k found in the reads. Assemblers use them to build graphs (like de Bruijn graphs) that help reconstruct the genome. Choosing a small k increases connectivity, which helps in low-coverage regions, but it can create ambiguity in repetitive regions. A large k reduces ambiguity and helps resolve repeats because longer sequences are more likely to be unique, but it requires higher coverage and more accurate reads. If k is too large, the graph may break and the assembly becomes fragmented.
+K-mers are all subsequences of length k found in the reads. Assemblers use them to build graphs that help reconstruct the genome. A small k increases connectivity, but it can create ambiguity in repetitive regions. A large k reduces ambiguity and helps resolve repeats because longer sequences are more likely to be unique, but it requires higher coverage and more accurate reads. If k is too large, the graph may break and the assembly becomes fragmented.
 
 ### 9.​ Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 
-The read correction step improves the accuracy of raw sequencing reads before assembly begins. It targets common errors in long-read technologies like Nanopore by aligning overlapping reads and correcting mismatches based on consensus. For instance, if most reads agree on a base and one read differs, the assembler assumes it is an error and fixes it. This correction step reduces false overlaps, improves graph construction, and results in more reliable contigs.
+The read correction step improves the accuracy of raw sequencing reads. It targets common errors in long-read technologies like Nanopore by aligning overlapping reads and correcting mismatches. For instance, if most reads agree on a base and one read differs, the assembler assumes it is an error and fixes it. This correction step reduces false overlaps and results in more reliable contigs.
 
 ## Annotation
 
