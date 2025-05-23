@@ -213,43 +213,41 @@ The read correction step improves the accuracy of raw sequencing reads. It targe
 
 ### 10.​ How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?
 
-In my contigs, `BRAKER` predicted 2932 genes, 3225 mRNAs including isoforms, 3225 CDS, 18147 exons, 14922 introns, 3219 start codons, and 3218 stop codons. These values reflect the structural features identified from chromosome 3 only. In comparison, the authors reported 26898 protein-coding genes for the complete genome of _Niphotrichum japonicum_, which includes all 14 chromosomes. As expected, my annotation includes fewer features, since it covers only a portion of the genome.
+In my contigs, `BRAKER` predicted 2932 genes, 3225 mRNAs including isoforms, 3225 CDS, 18147 exons, 14922 introns, 3219 start codons, and 3218 stop codons. In comparison, the authors reported 26898 protein-coding genes for the complete genome of _Niphotrichum japonicum_, which includes all 14 chromosomes. As expected, my annotation includes fewer features, since it covers only a portion of the genome (chromosome 3). 
 
 ### 11.​ How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
 
-Out of 3,225 predicted proteins, 1,725 have at least one annotation, and 164 are considered hypothetical proteins. Although none are explicitly labeled as “hypothetical,” this group includes 122 entries with no functional description (marked as “-”), 40 annotated as domains or proteins of unknown function, and 2 labeled as uncharacterized families. These entries lack meaningful annotations despite being predicted coding sequences.  This is likely due to a combination of factors, such as lack of significant homology to known proteins, the presence of lineage-specific genes, annotation gaps in reference databases, or incorrect gene predictions. To tackle this, I would run additional tools like `InterProScan` to detect conserved domains and use broader or more updated protein databases.
+Out of 3,225 predicted proteins, 1,725 have at least one annotation, and 164 are considered hypothetical proteins. Although none of them are explicitly labeled as “hypothetical”, this group includes 122 entries with no functional description ("-"), 40 annotated as domains or proteins of unknown function, and 2 labeled as uncharacterized families. This lack of meaningful annotations is likely due to a combination of factors, like lack of significant homology to known proteins, the presence of lineage-specific genes, or incorrect gene predictions. To tackle this, I would run additional tools like `InterProScan`, as the authors did, to detect conserved domains and use broader or more updated protein databases.
 
 ## Homology search
 
 ### 14.​What is the e-value and the bitscore? How do they relate to your database’s size? Do we expect low or high values of e-values and bitscores for the best blast matches?
 
-The e-value is the number of hits expected to occur by chance; the lower it is, the more significant the match. The bitscore measures the quality of the alignment; the higher it is, the better the match. The e-value increases with database size, since more sequences raise the chance of random hits. The bitscore is not affected by database size. For the best matches, low e-values and high bitscores are expected.
+* The e-value is the number of hits expected to occur by chance. The lower it is, the more significant the match.
+* The bitscore measures the quality of the alignment; the higher it is, the better the match.
+
+The e-value increases with database size, since more sequences raise the chance of random hits. The bitscore is not affected by database size. For the best matches, low e-values and high bitscores are expected.
 
 ## Mapping
 
-### 15.​What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+### 15. ​What can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
 
-mRNA reads may fail to map due to splicing (in eukaryotes), poor genome annotation, sequencing errors, contamination, or reads from unannotated regions. This issue is more common in eukaryotic projects because spliced mRNAs require splice-aware aligners, unlike in prokaryotes where genes are continuous and easier to map.
+mRNA reads may fail to map due to alternative splicing in eukaryotes, poor genome annotation, sequencing errors, contamination, or that the reads are from unannotated regions. This issue is more common in eukaryotic projects because spliced mRNAs require splice-aware aligners, unlike in prokaryotes where genes are continuous and easier to map.
 
-### 16.​Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?
+### 16. ​Why can there be reads that don’t align to genes? How does that relate to the type of sequencing data you are mapping?
 
-Some reads do not align to genes because the reference assembly includes only chromosome 3, so transcripts originating from other regions of the genome cannot be mapped. Other factors such as unannotated transcripts, non-coding RNAs, novel splice forms, or ambiguous and low-quality reads may also contribute to the unmapped fraction. Since this is RNA-seq data, most reads are expected to map to expressed genes. However, the mapping rate was approximately 8.88%, which reflects the limitations of using a partial assembly for transcriptome alignment.
+Some reads do not align to genes because the reference assembly includes only chromosome 3, so transcripts from other chromosomes of the genome cannot be mapped. Other factors such as unannotated transcripts, non-coding RNAs, novel splice forms, or low-quality reads may also contribute to the unmapped values. Since this is RNA-seq data, most reads are expected to map to expressed genes. However, the mapping rate was approximately 8.88%, which reflects the limitations of using a partial assembly as a reference for the transcriptome alignment.
 
 ## Expression analyses
 
 ### 17.​What effect and implications does the p-value selection have on the expression results?
 
-The p-value threshold affects how many genes are called significant. A lower threshold reduces false positives but may miss real effects. A higher one increases sensitivity but risks including noise. An FDR of 0.1 was used here to balance both, meaning up to 10% of the significant genes may be false positives. This directly affects the number of reported genes and how the response to heat stress is interpreted.
+The p-value threshold affects how many genes are called significant. A lower threshold reduces false positives but may miss real biological effects. A higher p-value increases sensitivity but risks including noise. An FDR of 0.1 was used here to balance both, meaning up to 10% of the significant genes may be false positives. This directly affects the number of reported genes and how the response to heat stress is interpreted.
 
 ### 18.​What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
 
-The q-value is the false discovery rate (FDR) adjusted p-value. It estimates the proportion of false positives among the significant results. The p-value measures the probability of observing the data under the null hypothesis but doesn’t correct for multiple testing. In differential expression, thousands of genes are tested, so using raw p-values increases the risk of false positives. The q-value controls for this. Here, statistical significance was determined using the q-value (adjusted p-value).
+The q-value is the false discovery rate (FDR) adjusted p-value. It estimates the proportion of false positives among the significant results. The p-value measures the probability of observing the data under the null hypothesis but does not correct for multiple testing. In differential expression analysis, using raw p-values increases the risk of false positives as thousands of genes are tested. The q-value controls for this. Here, statistical significance was determined using the q-value (adjusted p-value).
 
 ### 19.​What would you do to increase the statistical power of your expression analysis?
 
-To increase statistical power, the RNA-seq reads should be mapped to the full genome instead of only chromosome 3. This would allow more genes to be included and reduce the loss from unmapped reads. Improving the annotation quality by using a more complete reference would also help. These changes would make the analysis more reliable and allow more confident detection of differentially expressed genes.
-
-
-
-
-
+To increase statistical power, the RNA-seq reads should be mapped to the full genome instead of only chromosome 3. This would allow more genes to be included and reduce the loss from unmapped reads, improving the annotation quality. This would make the analysis more reliable and allow more confident detection of differentially expressed genes.
