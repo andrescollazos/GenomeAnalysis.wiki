@@ -12,106 +12,124 @@ Read preprocessing means cleaning raw reads to improve quality. It includes chec
 
 ### 3.​ What parameters are of interest when looking into read quality?
 
-Key read quality parameters: per base quality shows how confident the sequencer is about each base at every position; per sequence quality gives an overall quality score for each read; adapter content checks for any remaining adapter sequences that should have been removed; base composition helps detect imbalances in A, T, G, and C at each position; GC content compares the read’s GC proportion to what is expected for the organism; duplication levels indicate how often the same sequence appears; and overrepresented sequences detect reads that appear too often and may come from contaminants or artifacts.
+[Quality control resuts](https://github.com/andrescollazos/GenomeAnalysis/wiki/Quality-control-and-trimming)
+
+* **Per base quality** shows how confident the sequencer is about each base at every position.
+* **Per sequence quality** gives an overall quality score for each read.
+* **Adapter content** checks for any remaining adapter sequences that should have been removed.
+* **Base composition** helps detect imbalances in nucleotides at each position.
+* **GC content** compares the read’s GC proportion to a expected normal distribution.
+* **Duplication levels** indicate how often the same sequence appears
+* **Overrepresented sequences** detect reads that appear too often and may come from contaminants or artifacts.
 
 ## Genome and Metagenome Assembly
 
 ### 4.​ What does it mean to assemble genomic reads and what should the output be?
 
-Assembling genomic reads means reconstructing the DNA sequence from sequencing fragments by aligning overlaps and building consensus. The output is a set of contigs, which are continuous DNA segments representing parts of the genome.
+Assembling genomic reads means reconstructing the DNA sequence from fragments by aligning overlaps and building consensus sequences. The output is a set of contigs, which are continuous DNA segments representing parts of the genome.
 
 ### 5.​ What information can you get from the plots and reports given by the assembler (if you get any)?
 
-`Flye` provides statistics like number of contigs, total length, N50, longest contig, and coverage, which help evaluate assembly continuity and structural completeness. It also generates an assembly graph (.gfa) showing how the assembler connected the data across the genome or within individual contigs, which can help identify possible misassemblies or repeat regions.
+`Flye` provides statistics like number of contigs, total length, N50, longest contig, and coverage, which help evaluate assembly continuity and structural completeness. It also generates an assembly graph file (.gfa) wich shows how the assembler connected the data across the genome or within individual contigs, which can help identify possible misassemblies or repeat regions.
 
 ### 6.​ What intermediate steps generate informative output about the assembly?
 
-The output of `Flye` includes several intermediate files and folders that provide informative output. `0-assembly/` contains the initial draft assembly. `10-consensus/` contains the consensus sequence refined from read alignments. `20-repeat/` contains the resolved repeat graph and related data. `30-contigger/` contains the final contigs and contig statistics. `40-polishing/` contains base-level polished contigs and coverage information. The file `assembly_graph.gfa` shows the final assembly graph in GFA format, and `assembly_info.txt` provides a summary of the assembly. Additionally, `flye.log` details the run.
+The output of `Flye` includes several intermediate files and folders that provide useful information. `0-assembly/` contains the initial draft assembly. `10-consensus/` contains consensus sequences refined using read alignments. `20-repeat/` contains the resolved repeat graph and related data. `30-contigger/` contains the final contigs and contig statistics. `40-polishing/` contains polished contigs at a base level and coverage information. The file `assembly_graph.gfa` shows the final assembly graph in GFA format, which can be visualized using `AGB browser` to inspect how the assembler constructed the contigs ([Here, an example of the largest contig graph](https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/02_assembly/contig_10.png?raw=true)). The `assembly_info.txt` provides a summary of the assembly. Additionally, `flye.log` details the run, including the version of the software and final statistics.
 
 ### 7.​ How many contigs do you expect? How many do you obtain?
 
-In theory, if the sequencing data were perfect, I would expect only one contig, representing the full chromosome. However, the raw assembly with `Flye` produced 48 contigs, indicating fragmentation likely caused by repeats, sequencing errors, or structural complexity.
+In theory, if the sequencing data were perfect, I would expect only one contig, representing the full chromosome. However, the raw assembly with `Flye` produced 48 contigs, which suggests fragmentation likely caused by repeats, sequencing errors, or structural complexity.
 
 ### 8.​ What are “contigs”, “unitigs” and “scaffolds”?
 
-Contigs are continuous sequences built from overlapping reads; they can be composed of one or more unitigs. Unitigs are high-confidence contigs assembled from unambiguous overlaps with no conflicting paths. Scaffolds are sets of contigs ordered and oriented using linking information like Hi-C reads, often containing gaps.
+Contigs are continuous sequences built from overlapping reads; they can be composed of one or more unitigs. Unitigs are high-confidence contigs assembled from unambiguous overlaps with no conflicting paths. Scaffolds are sets of contigs ordered and oriented using linking information like Hi-C reads, they often contain gaps.
 
 ### 9.​ Do you expect the same result between different assemblers, for the same data?
 
-No, different assemblers use different algorithms and strategies, so results can vary. Even with the same data, they may produce different numbers of contigs, lengths, and levels of continuity. For example, `Flye` and `Canu` both use an overlap-layout-consensus (OLC) approach designed for long reads, but they differ in steps like alignment methods, scoring systems, and error correction, which can lead to distinct assembly outcomes.
+No, different assemblers use different strategies (algorithms), so results can vary. Even with the same data, they may produce different numbers of contigs, lengths, and levels of continuity. For example, `Flye` and `Canu` both use an overlap-layout-consensus (OLC) approach designed for long reads, but they differ in steps like alignment methods, scoring systems, and error correction, which can result in different assembly outcomes.
 
 ### 10.​What does it mean that coverage of a genome is 98% at depth of 40X?
 
-It means 98% of the genome has been sequenced to a depth of at least 40x, meaning that, on average, each base was covered by 40 reads. The remaining part of the genome has lower or no coverage, or is missing due to gaps or difficult regions.
+It means 98% of the genome has been sequenced to a depth of at least 40x, which means that on average, each base was covered by 40 reads. The remaining part of the genome has lower or no coverage, or is missing due to gaps or difficult regions.
 
 ### 11.​Would you expect to see other letters than A, T, G, C in the DNA sequence of an assembly? If so, what would they mean?
 
-Yes, the letter N appears when the base could not confidently be determined during assembly, often due to low coverage, unresolved regions, or assembly gaps. Other ambiguity codes may also appear but are less common.
+Yes, the letter N appears when the base could not be determined confidently during assembly, often due to low coverage, unresolved regions, or assembly gaps.
 
 
 ## Assembly evaluation
 
 ### 12.​ What are the measures that we can use to summarize the quality of an assembly? Name and explain at least three.
 
-N50 measures how continuous the assembly is. It is the length of the shortest contig among the longest ones that together make up at least 50 percent of the total assembly length. A higher N50 usually indicates longer and more continuous contigs.
-The number of contigs tells how fragmented the assembly is; fewer contigs suggest a more continuous assembly.
-Total assembly length is the combined length of all contigs and helps check how close the result is to the expected genome size.
+* **N50** measures how continuous the assembly is. It is the length of the shortest contig among the longest ones that together make up at least 50 percent of the total assembly length. A higher N50 usually indicates longer and more continuous contigs.
+* **The number of contigs** tells how fragmented the assembly is: fewer contigs suggest a more continuous assembly.
+* **The lengtth of the assembly** is the combined length of all contigs and helps check how close the result is to the expected genome size.
 
 ### 13.​How does your assembly compare with the reference assembly? What could have caused the differences?
 
-My polished assembly focused only on chromosome 3 and resulted in 48 contigs with a total length of 16.98 Mb. The N50 was 2.06 Mb and the longest contig was 4.65 Mb. In comparison, the reference genome is 191.61 Mb and highly contiguous, with a contig N50 of 6.60 Mb and a longest contig of 15.0 Mb. `BUSCO` completeness in my assembly was low at 9.4%, compared to approximately 97% in the reference. The differences are expected due to assembling only one chromosome, but the high fragmentation and low gene content may also reflect uneven coverage, unresolved repeats, limited correction during polishing, and lack of manual curation.
+My polished assembly focused only on chromosome 3 and resulted in 48 contigs with a total length of about 16.98 Mb. The N50 was 2.06 Mb and the longest contig was 4.65 Mb. In comparison, the reference genome (Zhou et al, 2023) is 191.61 Mb and highly contiguous (the number of contigs is not specified), with a contig N50 of 6.60 Mb and the longest contig is 15.0 Mb. `BUSCO` completeness in my assembly was 9.4%, which is very low compared to approximately 97% in the reference. The differences are expected due to the high fragmentation and low gene content of my assembly, as well as limited correction during polishing ([polished assembly statistics](https://github.com/andrescollazos/GenomeAnalysis/wiki/Assembly-polishing)) and lack of manual curation.
 
 ### 14.​Do you think your assembly is better/worse than the public one?
 
-The public assembly is more complete and contiguous, covering the full genome with higher N50 and BUSCO scores. My assembly focused only on chromosome 3 and, while more fragmented, it shows strong continuity in large regions (L75 of 5). Considering the limited scope and available data, the result is useful for targeted analysis, though not directly comparable in overall quality.
+The public assembly is more complete, covering the full genome with higher N50 and BUSCO scores. My genome includes only one chromosome and, although is fragmented, it shows strong continuity in large regions (L75 of 5). Considering the limited scope and available data, the result is useful for targeted analysis, though not directly comparable in overall quality.
 
 ## Annotation
 
 ### 18.​What is the difference between structural and functional annotation?
 
-Structural annotation defines where genes are located in the genome and outlines their features like exons and introns, based on transcript and protein evidence. Functional annotation, on the other hand, assigns biological meaning to these genes by linking them to known functions, gene ontologies, KEGG pathways, and protein domains using homology-based tools.
+[Structural annotation](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/07_structural_annotation/07_braker.sh), based on transcript and protein evidence, determines where genes are located in the genome and defines their characteristics like exons and introns. [Functional annotation](https://github.com/andrescollazos/GenomeAnalysis/blob/main/code/08_functional_annotation/02_eggnomapper.sh), on the other hand, assigns biological meaning to the genes by linking them to known functions, gene ontologies, KEGG pathways, and protein domains.
 
 ### 19.​What types of features are detected by the software? Would you trust the prediction of some features over others and why?
 
-`BRAKER` detects genes, transcripts, coding sequences (CDS), exons, introns, start and stop codons, and splice sites using RNA-seq and protein evidence. `eggNOG-mapper` detects orthologous groups, functional descriptions, GO terms based on experimental evidence, KEGG pathways, and COG categories using homology.
+`BRAKER` (structural annotation) detects genes, transcripts, coding sequences (CDS), exons, introns, start and stop codons, and splice sites using RNA-seq and protein evidence. `eggNOG-mapper` (functional annotation) detects orthologous groups, functional descriptions, GO terms based on experimental evidence, KEGG pathways, and COG categories using homology.
 
-I would trust some features more than others. In `BRAKER`, exon and CDS predictions are more reliable because they are supported by RNA-seq alignments. In `eggNOG-mapper`, I would trust features more when they are linked to seed orthologs with very low e-values, especially GO terms based on experimental evidence, since they indicate strong homology and are backed by biological validation.
+Yes, I would trust some features more than others. In `BRAKER`, exons and CDS predictions are more reliable because they are supported by RNA-seq alignments. In `eggNOG-mapper`, I would trust features more when they are linked to seed orthologs with very low e-values, especially GO terms based on experimental evidence, since they indicate strong homology and are backed by biological validation.
 
 ### 20.​ Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
-Functional annotation is harder in eukaryotes because of complex gene structures, larger genome sizes, alternative splicing, and more non-coding regions compared to prokaryotic genomes. Moreover, the presence of lineage-specific genes means that many genes lack close homologs, especially in non-model species like _Niphotrichum japonicum_, which makes function prediction by homology less reliable.
+Functional annotation is harder in eukaryotes because of the complex gene structures, larger genome sizes, alternative splicing, and more non-coding regions compared to prokaryotic genomes. Moreover, the presence of lineage-specific genes means that many genes lack close homologs, especially in non-model species like _Niphotrichum japonicum_, which makes function prediction by homology less reliable.
 
 ### 21.​ How can you evaluate the quality of the obtained functional annotation?
 
-The quality of the functional annotation can be evaluated by looking at the strength of the homology evidence, which is reflected by low e-values to seed orthologs and GO terms based on experimental evidence. It can also be assessed by the proportion of annotated proteins, meaning how many obtained at least one annotation, and by how specific the assigned functions are. For example, whether a protein is linked to a defined pathway or just labeled as “function unknown”. A good annotation shows strong matches, high coverage, and clear functional terms.
+The quality can be evaluated by looking at the strength of the homology evidence (low e-values) to seed orthologs and GO terms based on experimental evidence. It can also be assessed by the proportion of annotated proteins, meaning how many obtained at least one annotation, and by how specific the assigned functions are. For example, whether a protein is linked to a defined pathway or just labeled as “function unknown” or as empty value ("-"). A good annotation shows strong matches, high coverage, and clear functional terms.
 
 ## Homology search
 
-### 22.​What available variants of Blast+ are out there and what type of query/database do they use?
+### 22. ​What available variants of Blast+ are out there and what type of query/database do they use?
 
-`BLAST+` includes several variants based on the type of query and database. `blastn` compares nucleotide to nucleotide, `blastp` protein to protein, `blastx` translates nucleotide to search proteins, `tblastn` uses protein to search translated nucleotide databases, and `tblastx` translates both. `rpsblast` and `rpstblastn` search conserved domain databases using protein or nucleotide input, respectively.
+`BLAST+` includes several variants based on the type of query and database:
+* `blastn` compares nucleotide to nucleotide.
+* `blastp` protein to protein.
+* `blastx` translates nucleotide to search proteins.
+* `tblastn` uses protein to search translated nucleotide databases.
+* `tblastx` translates both.
+* `rpsblast` and `rpstblastn` search conserved domain databases using protein or nucleotide input.
 
 ### 23. ​How relevant is the output format that you choose?
 
-The output format is relevant because it affects how the results are used. Human-readable formats are easier to check manually but are not useful for automated analysis. Formats like tabular or XML are harder to read but are structured and better suited for downstream processing. The right format depends on the goal, whether the results are meant to be reviewed by a person or used in a pipeline.
+The output format is important because it affects how the results are used. Human-friendly formats are easier to check manually but are not useful for automated analysis. Formats like XML are harder to read but are better structured and suited for downstream automated processing. The right format depends on the goal, whether the results are to be reviewed by a person or used in a pipeline.
 
 ## Mapping
 
 ### 25. ​What are SAM files and what information can we find in them? How are BAM files different from SAM files and why do we always want to have BAM instead of SAM files?
 
-SAM files are plain-text alignment files showing how sequencing reads map to a reference genome. They include info like read names, alignment positions, quality scores, and CIGAR strings. BAM files are their binary, compressed version. We use BAM instead of SAM because they take up less space, are faster to process, can be indexed for quick access, and are better supported by bioinformatics tools.
+SAM files are plain-text alignment files that show how reads were mapped to a reference genome. They include information like read names, alignment positions, and quality scores. BAM files are the compressed binary version of the SAM files. We use BAM instead of SAM because they take up way less space, are faster to process as can be indexed for quick access, and are commonly used as input by bioinformatics tools.
 
 ### 26.​What percentage of your reads map back to your contigs? Why do you think that is?
 
-The mapping rates were 9.40%, 8.46%, and 8.55% for the control replicates, and 8.85%, 8.71%, and 9.40% for the heat-treated samples. The low percentages are expected considering that the reference assembly represents only a small portion of the genome, chromosome 3, and the RNA-seq dataset likely includes transcripts from genes not present in the assembly.
+The mapping rates were 9.40%, 8.46%, and 8.55% for the control replicates, and 8.85%, 8.71%, and 9.40% for the heat-treated samples. The low percentages are expected considering that the reference assembly represents only one chromosome, and the RNA-seq dataset likely includes transcripts from genes not present in the assembly, but located in other parts of the actual genome.
 
 ### 27.​What do you interpret from your read coverage differences across the genome?
 
-The read coverage varies across the assembled chromosome. Several contigs, such as `contig_10_pilon`, `contig_11_pilon`, `contig_17_pilon`, `contig_25_pilon`, and `contig_69_pilon`, show high coverage and mean depth, indicating regions with strong transcriptional activity. Other contigs show low or no coverage, suggesting limited or no expression across the dataset. Since only chromosome 3 was assembled and used as the reference, the coverage differences reflect variation in transcriptional activity along this chromosome, rather than across the entire genome.
+[See full statistics](https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/06_rna_mapping/coverage.txt)
+
+The read coverage varies across my assembly. Several contigs, such as `contig_10_pilon`, `contig_11_pilon`, `contig_17_pilon`, `contig_25_pilon`, and `contig_69_pilon`, show high coverage and mean depth, which suggests that they are regions with strong transcriptional activity. Other contigs show low or no coverage, suggesting limited or no expression detected across my assembly. Since only chromosome 3 was assembled and used as the reference, the coverage differences reflect variation in transcriptional activity along this chromosome, not across the entire genome.
 
 ### 28.​Do you see big differences between replicates?
 
-Within each condition, replicates show overall consistent coverage. Control samples range from 22.42× to 24.14×, while heat-treated samples range from 21.19× to 28.73×. The higher value in `Heat_treated_42_12h_3` may reflect technical variation or a biological effect, but the differences are not large enough to indicate major inconsistencies between replicates.
+[See full statistics](https://github.com/andrescollazos/GenomeAnalysis/blob/results/docs/images/06_rna_mapping/mean_coverages.txt)
+
+Within each condition, replicates show overall consistent coverage. Control samples range from 22.42x to 24.14x, while heat-treated samples range from 21.19x to 28.73x. The higher value in `Heat_treated_42_12h_3` (28.72x) may reflect technical variation or a biological effect, but the differences are not large enough to indicate major inconsistencies between replicates.
 
 ## Read counting
 
